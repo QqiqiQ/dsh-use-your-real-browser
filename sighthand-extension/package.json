@@ -1,0 +1,10 @@
+{
+  "name": "sighthand-eye",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SightHand Eye (MV3 browser extension) — M0 implementation",
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/background/service-worker.js && node --check src/content/content-script.js && node --check src/sidepanel/sidepanel.js && node --check src/shared/protocol.js"
+  }
+}

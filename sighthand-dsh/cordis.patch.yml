@@ -1,0 +1,6 @@
+# Use Your Real Browser bundle: inserts the host plugin row. A profile patch can
+# override it by targeting `- id: sighthand` (disable it, or change its config).
+- insert:
+    - id: sighthand
+      name: 'dsh-use-your-real-browser'
+      config: {}

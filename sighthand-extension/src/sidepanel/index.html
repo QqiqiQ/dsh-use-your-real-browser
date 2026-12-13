@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SightHand Eye</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div>
+          <h1>SightHand Eye</h1>
+          <p class="sub">视手之眼 · 真实页面桥</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="popup-btn" class="btn btn--small btn--ghost" type="button">悬浮窗</button>
+        <span id="status-pill" class="pill pill--off">未连接</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="conn-title">
+        <div class="card-head">
+          <h2 id="conn-title">连接</h2>
+          <span id="bridge-info" class="muted">Bridge 未连接</span>
+        </div>
+        <div class="row">
+          <label class="field grow">
+            <span>配对码</span>
+            <input id="pair-code" inputmode="numeric" maxlength="6" placeholder="6 位数字" autocomplete="one-time-code" />
+          </label>
+          <button id="pair-btn" class="btn btn--primary" type="button">配对</button>
+        </div>
+        <p class="hint">配对码在 DSH 日志或 <code>browser_status</code> 里；不会自动发给本扩展。</p>
+        <div class="row">
+          <button id="reconnect-btn" class="btn btn--ghost" type="button">重新连接 Bridge</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="workspace-title">
+        <div class="card-head">
+          <h2 id="workspace-title">工作窗口</h2>
+          <span id="workspace-info" class="muted">未创建</span>
+        </div>
+        <div class="row">
+          <button id="new-workspace-btn" class="btn" type="button">新建工作窗口</button>
+          <button id="bind-workspace-btn" class="btn" type="button">绑定当前窗口</button>
+        </div>
+        <p class="hint">AI 只能操作这个窗口里的标签；其他窗口不受影响。</p>
+        <div id="tab-list" class="tab-list" aria-live="polite">
+          <p class="empty">暂无受控标签。创建/绑定工作窗口后，点「接管当前标签」。</p>
+        </div>
+        <div class="row">
+          <button id="attach-btn" class="btn" type="button">接管当前标签</button>
+          <button id="release-btn" class="btn btn--ghost" type="button">释放当前</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="capture-title">
+        <div class="card-head">
+          <h2 id="capture-title">截图</h2>
+          <span id="capture-meta" class="muted">还没有截图</span>
+        </div>
+        <p id="capture-warning" class="hint hint--warn" hidden></p>
+        <div class="row">
+          <label class="field grow">
+            <span>范围</span>
+            <select id="capture-select">
+              <option value="viewport" selected>仅窗口大小（viewport）</option>
+              <option value="full">整页（full）</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span>展开</span>
+            <select id="expand-select">
+              <option value="none" selected>不展开（none）</option>
+              <option value="nested">展开内嵌列表（nested）</option>
+              <option value="page">展开主内容区（page）</option>
+              <option value="all">展开全部滚动区（all）</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field grow">
+            <span>页面框架</span>
+            <select id="chrome-select">
+              <option value="content">内容模式（隐藏输入框/顶栏）</option>
+              <option value="frame" selected>框架模式（钉住顶栏/输入框）</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button id="capture-btn" class="btn btn--primary" type="button">截图</button>
+          <button id="download-btn" class="btn btn--ghost" type="button">下载 PNG</button>
+        </div>
+        <div class="row">
+          <button id="composer-btn" class="btn btn--ghost btn--small" type="button">指定输入框</button>
+          <button id="composer-clear" class="btn btn--ghost btn--small" type="button">清除指定</button>
+        </div>
+        <p id="composer-note" class="tiny">框架模式默认自动找视口输入框；自动不唯一时，用「指定输入框」点一次，之后按站点记住。</p>
+        <div class="row">
+          <button id="subtitle-btn" class="btn btn--ghost btn--small" type="button">指定字幕层</button>
+          <button id="subtitle-clear" class="btn btn--ghost btn--small" type="button">清除字幕层</button>
+        </div>
+        <p id="subtitle-note" class="tiny">B 站 AI 字幕这类 DOM 覆盖层，点一次字幕容器，之后按站点记住。若字幕被播放器控件盖住：悬停在字幕上，用页面底部的「上一个/下一个候选」切换，直到描边落在字幕容器上，再点「确认选择」。</p>
+        <div id="preview" class="preview" aria-live="polite">
+          <div class="preview-empty">
+            <p>预览会出现在这里</p>
+            <p class="tiny">按上面的范围/展开选择截取；整页需先授权精确模式</p>
+          </div>
+        </div>
+        <p class="hint">一个「截图」按钮按上面的范围/展开执行：viewport 只截窗口；full 截文档；nested 展开内嵌滚动容器；page 只展开页面主滚动区（聊天正文，推荐）；all 连侧栏也展开。展开图不给 x/y 点击。</p>
+      </section>
+
+      <section class="card" aria-labelledby="snapshot-title">
+        <div class="card-head">
+          <h2 id="snapshot-title">页面结构</h2>
+          <span id="snapshot-meta" class="muted">未快照</span>
+        </div>
+        <div id="scrollables" class="mini-list">
+          <p class="empty">可滚动容器会出现在这里，AI 可用 <code>browser_scroll {containerRef}</code> 滚它。</p>
+        </div>
+        <div id="media" class="mini-list">
+          <p class="empty">视频/音频会出现在这里，AI 可用 <code>browser_media</code> 取帧或直链。</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="settings-title">
+        <div class="card-head">
+          <h2 id="settings-title">设置</h2>
+        </div>
+        <label class="field">
+          <span>CDP 授权策略</span>
+          <select id="cdp-auth">
+            <option value="manual" selected>手动（manual，推荐）</option>
+            <option value="auto">已有权限时自动切（auto）</option>
+          </select>
+        </label>
+        <button id="precise-btn" class="btn btn--ghost btn--small" type="button">检查精确模式权限</button>
+        <label class="check">
+          <input id="webnav-toggle" type="checkbox" />
+          <span>启用精确新标签追踪（<code>webNavigation</code>，默认关）</span>
+        </label>
+        <p class="hint">精确模式会显示 Chrome「正在调试此浏览器」信息条；<code>auto</code> 也不会绕过首次授权。</p>
+      </section>
+
+      <section class="card card--danger" aria-labelledby="stop-title">
+        <div class="card-head">
+          <h2 id="stop-title">急停</h2>
+        </div>
+        <p class="hint">立即释放所有受控标签并断开 Bridge；不会关闭你的浏览器窗口。</p>
+        <button id="stop-btn" class="btn btn--danger" type="button">全部停止</button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="version">v0.1.0 · 设计脚手架</span>
+      <button id="refresh-btn" class="link-btn" type="button">刷新状态</button>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

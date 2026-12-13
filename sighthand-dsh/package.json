@@ -1,0 +1,55 @@
+{
+  "name": "dsh-use-your-real-browser",
+  "version": "0.1.0",
+  "description": "Use Your Real Browser (SightHand) — lets a DSH agent see and drive the real Chrome you are logged into, through the bundled MV3 extension, with a human-side panel for review.",
+  "type": "module",
+  "license": "MIT",
+  "author": "QqiqiQ",
+  "homepage": "https://github.com/QqiqiQ/dsh-use-your-real-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QqiqiQ/dsh-use-your-real-browser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QqiqiQ/dsh-use-your-real-browser/issues"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "browser",
+    "chrome-extension",
+    "computer-use",
+    "browser-automation",
+    "screenshot"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check src/protocol.js && node --check src/bridge-server.js && node --check src/tools.js && node --check src/screenshot.js",
+    "test": "node test/m0.test.mjs && node test/pair-repair.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
