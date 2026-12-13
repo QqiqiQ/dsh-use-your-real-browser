@@ -1,6 +1,6 @@
 {
   "name": "dsh-use-your-real-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Use Your Real Browser (SightHand) — lets a DSH agent see and drive the real Chrome you are logged into, through the bundled MV3 extension, with a human-side panel for review.",
   "type": "module",
   "license": "MIT",
